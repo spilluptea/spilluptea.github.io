@@ -10,8 +10,9 @@ node_modules/
 dist/
 .output/
 .vercel/
+.wrangler/
 
 # Local Supabase files
 supabase/.temp/
 supabase/.branches/
-supabase/.envnode_modules/.vite/
+supabase/.env

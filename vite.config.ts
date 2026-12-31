@@ -3,12 +3,10 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
-import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig(({ command }) => ({
   plugins: [
     tailwindcss(),
-    tsconfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart({
       importProtection: {
         behavior: "error",
@@ -20,14 +18,17 @@ export default defineConfig(({ command }) => ({
       ? [
           nitro({
             defaultPreset: "cloudflare-module",
+            compatibilityDate: {
+              cloudflare: "2026-12-01",
+            },
             cloudflare: { nodeCompat: true, deployConfig: true },
           }),
         ]
       : []),
     react(),
   ],
-  server: { host: "127.0.0.1", port: 8080, strictPort: true },
   resolve: {
+    tsconfigPaths: true,
     dedupe: [
       "react",
       "react-dom",
@@ -37,6 +38,7 @@ export default defineConfig(({ command }) => ({
       "@tanstack/query-core",
     ],
   },
+  server: { host: "127.0.0.1", port: 8080, strictPort: true },
   optimizeDeps: {
     include: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "react/jsx-dev-runtime"],
     ignoreOutdatedRequests: true,
