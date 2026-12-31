@@ -9,7 +9,7 @@ additional_redirect_urls = [
 enable_signup = true
 
 [auth.email]
-enable_signup = true
+enabled = true
 enable_confirmations = true
 
 [auth.external.google]
@@ -18,5 +18,3 @@ client_id = "470933578925-bmmamvatuqc48lpk0ehcjhurea0g4v1c.apps.googleuserconten
 secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_SECRET)"
 skip_nonce_check = false
 
-[experimental]
-stack = true
