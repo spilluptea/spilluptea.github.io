@@ -1,0 +1,101 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  /* clay palette */
+  --color-lav: var(--lav);
+  --color-mint: var(--mint);
+  --color-peach: var(--peach);
+  --color-pink: var(--pink);
+  --color-sky: var(--sky);
+  --color-sun: var(--sun);
+  --color-deep: var(--deep);
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.954 0.017 78);      /* #f5eee3 */
+  --foreground: oklch(0.38 0.02 60);        /* #4a4038 */
+  --card: oklch(0.993 0.008 85);            /* #fffdf8 */
+  --card-foreground: oklch(0.38 0.02 60);
+  --popover: oklch(0.993 0.008 85);
+  --popover-foreground: oklch(0.38 0.02 60);
+  --primary: oklch(0.38 0.02 60);
+  --primary-foreground: oklch(0.993 0.008 85);
+  --secondary: oklch(0.93 0.02 78);
+  --secondary-foreground: oklch(0.38 0.02 60);
+  --muted: oklch(0.93 0.02 78);
+  --muted-foreground: oklch(0.65 0.02 65);  /* #9b8f83 */
+  --accent: oklch(0.82 0.1 295);
+  --accent-foreground: oklch(0.38 0.02 60);
+  --destructive: oklch(0.6 0.19 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.02 78);             /* #e7ddce */
+  --input: oklch(0.9 0.02 78);
+  --ring: oklch(0.82 0.1 295);
+  --lav: oklch(0.82 0.1 295);
+  --mint: oklch(0.86 0.07 170);
+  --peach: oklch(0.88 0.07 55);
+  --pink: oklch(0.84 0.09 0);
+  --sky: oklch(0.84 0.07 250);
+  --sun: oklch(0.9 0.11 80);
+  --deep: oklch(0.79 0.04 70);
+  --shadow-clay: 0 20px 45px -18px oklch(0.38 0.02 60 / 0.28), inset 0 2px 0 oklch(1 0 0 / 0.9);
+  --shadow-clay-soft: 0 12px 26px -14px oklch(0.38 0.02 60 / 0.22), inset 0 1px 0 oklch(1 0 0 / 0.85);
+  --shadow-clay-in: inset 0 3px 8px oklch(0.38 0.02 60 / 0.12);
+  --shadow-clay-btn: 0 10px 20px -8px oklch(0.38 0.02 60 / 0.35), inset 0 2px 0 oklch(1 0 0 / 0.6), inset 0 -4px 0 oklch(0 0 0 / 0.08);
+}
+
+@utility clay { box-shadow: var(--shadow-clay); }
+@utility clay-soft { box-shadow: var(--shadow-clay-soft); }
+@utility clay-in { box-shadow: var(--shadow-clay-in); }
+@utility clay-btn {
+  box-shadow: var(--shadow-clay-btn);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  &:hover { transform: translateY(-1px); }
+  &:active { transform: translateY(1px) scale(0.98); box-shadow: var(--shadow-clay-in); }
+}
+
+@keyframes pop { 0% { transform: scale(1) } 40% { transform: scale(1.35) rotate(-8deg) } 100% { transform: scale(1) } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+@utility animate-pop { animation: pop 0.4s ease; }
+@utility animate-rise { animation: rise 0.45s cubic-bezier(.2,.9,.3,1) both; }
+@utility animate-bob { animation: bob 5s ease-in-out infinite; }
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
